@@ -13,7 +13,7 @@ const MONGO_URI = process.env.MONGO_URI;
 // --- Express App Setup ---
 const app = express();
 app.use(cors({
-    origin: 'http://localhost:5173', // ✅ Vite frontend port (NOT 3000)
+    origin: 'http://localhost:5173', 
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
 }));
@@ -39,11 +39,15 @@ const io = socketio(server, {
 // --- Import Middleware and Routes ---
 const { socketAuthHandler } = require('./middleware/socketAuth');
 const authRoutes = require('./routes/authRoutes');
+const chatRoutes = require('./routes/chatRoutes');
+const userRoutes = require('./routes/userRoutes');
 const { registerSocketHandlers } = require('./socketHandler');
 
 // --- Apply Middleware and Routes ---
 io.use(socketAuthHandler); // Secure sockets with JWT
 app.use('/api/auth', authRoutes);
+app.use('/api/chats', chatRoutes);
+app.use('/api/users', userRoutes);
 
 // --- Socket.IO Connection Handler ---
 io.on('connection', (socket) => {
